@@ -7,10 +7,10 @@ and the raw bytes reference so that the status can be set to ``failed`` if
 storage is unavailable.
 """
 
-from sqlalchemy import Enum, String, Text
+from sqlalchemy import Enum, String, Text, relationship
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
+from app.db.base import Base, SourceVersion, TimestampMixin, UUIDPrimaryKeyMixin
 
 
 class SourceStatus(Enum):
@@ -36,7 +36,8 @@ class Source(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     )  # "pdf", "youtube", "text", "vtt", "url"
 
     status: Mapped[str] = mapped_column(
-        String(20), nullable=False,
+        String(20),
+        nullable=False,
     )
 
     # For PDF: metadata about the uploaded file
@@ -47,3 +48,8 @@ class Source(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     # Optional: parsed/content fields (populated by later milestones)
     # e.g. for PDF: page count, extracted text excerpt; for YouTube: video ID, title
     content_summary: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    # Relationship to version history
+    versions: Mapped[list["SourceVersion"]] = relationship(
+        back_populates="source", cascade="all, delete-orphan"
+    )

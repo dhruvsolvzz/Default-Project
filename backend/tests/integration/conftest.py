@@ -106,6 +106,7 @@ def migrated_dev_database(postgres_admin_dsn: str) -> None:
 
 # ---- Helper functions for integration tests --------------------------------
 
+
 def create_user(overrides: dict | None = None) -> User:
     """Create a user in the public schema / default DB and return the User row."""
     # Use the default database URL; in practice these tests run with Docker Compose.
