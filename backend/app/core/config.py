@@ -30,6 +30,7 @@ class Settings(BaseSettings):
 
     qdrant_url: str = "http://localhost:6333"
     qdrant_collection: str = "knowledge_studio_chunks"
+    secret_key: str = "knowledge-studio-dev-secret"
 
 
 @lru_cache
