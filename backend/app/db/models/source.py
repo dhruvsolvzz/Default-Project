@@ -7,10 +7,17 @@ and the raw bytes reference so that the status can be set to ``failed`` if
 storage is unavailable.
 """
 
-from sqlalchemy import Enum, String, Text, relationship
+from __future__ import annotations
+
+from typing import TYPE_CHECKING
+
+from sqlalchemy import Enum, String, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.db.base import Base, SourceVersion, TimestampMixin, UUIDPrimaryKeyMixin
+from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
+
+if TYPE_CHECKING:
+    pass
 
 
 class SourceStatus(Enum):
@@ -49,7 +56,5 @@ class Source(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     # e.g. for PDF: page count, extracted text excerpt; for YouTube: video ID, title
     content_summary: Mapped[str | None] = mapped_column(Text, nullable=True)
 
-    # Relationship to version history
-    versions: Mapped[list["SourceVersion"]] = relationship(
-        back_populates="source", cascade="all, delete-orphan"
-    )
+    # Version history is tracked via SourceVersion.source_id FK;
+    # relationship configured on SourceVersion.source instead.

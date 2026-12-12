@@ -1,7 +1,7 @@
 [project]
-name = "knowledge-studio-backend"
+name = "cranberry"
 version = "0.1.0"
-description = "Knowledge Studio backend — multi-tenant AI knowledge workspace (Milestone 1 foundation)"
+description = "Cranberry backend — multi-tenant AI knowledge workspace (Milestone 1 foundation)"
 requires-python = ">=3.12"
 dependencies = [
     "fastapi>=0.115",
@@ -15,6 +15,12 @@ dependencies = [
     "redis>=5.1",
     "bcrypt>=4.2",
     "pyjwt[crypto]>=2.10",
+    "pypdf2>=3.0.1",
+    "beautifulsoup4>=4.15.0",
+    "requests>=2.34.2",
+    "numpy>=2.5.5",
+    "python-multipart>=0.0.34",
+    "sentence-transformers>=6.3.0",
 ]
 
 [dependency-groups]

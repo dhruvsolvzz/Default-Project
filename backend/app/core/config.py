@@ -15,7 +15,7 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
-    app_name: str = "Knowledge Studio"
+    app_name: str = "Cranberry"
     environment: Literal["development", "test", "production"] = "development"
     debug: bool = False
     log_level: str = "INFO"
@@ -23,14 +23,14 @@ class Settings(BaseSettings):
 
     api_v1_prefix: str = "/api/v1"
 
-    database_url: str = "postgresql+psycopg://knowledge:knowledge@localhost:5432/knowledge_studio"
+    database_url: str = "postgresql+psycopg://cranberry:cranberry@localhost:5432/cranberry"
     database_connect_timeout_seconds: int = 3
 
     redis_url: str = "redis://localhost:6379/0"
 
     qdrant_url: str = "http://localhost:6333"
-    qdrant_collection: str = "knowledge_studio_chunks"
-    secret_key: str = "knowledge-studio-dev-secret"
+    qdrant_collection: str = "cranberry_chunks"
+    secret_key: str = "cranberry-dev-secret"
 
 
 @lru_cache

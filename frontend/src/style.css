@@ -1,0 +1,25 @@
+.app {
+  min-height: 100vh;
+  background: var(--background);
+  color: var(text-primary);
+  transition: background 0.3s, color 0.3s;
+}
+
+.nav {
+  background: var(--nav-bg);
+  padding: 1rem 2rem;
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav a {
+  color: var(text-primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav a:hover {
+  color: var(--primary);
+}

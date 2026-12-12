@@ -34,7 +34,7 @@ def _check_workspace_membership(workspace_id: str, db: Session, current_user: Us
 
 
 @router.post("/", status_code=status.HTTP_201_CREATED)
-def create_source(
+async def create_source(
     source_type: str,  # "pdf", "youtube", "text", "vtt", "url"
     content: str | None = None,
     url: str | None = None,

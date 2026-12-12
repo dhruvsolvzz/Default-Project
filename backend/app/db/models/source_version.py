@@ -1,11 +1,16 @@
 """Version model for sources — tracks changes over time."""
 
+from __future__ import annotations
 
-from sqlalchemy import Integer, String, relationship
-from sqlalchemy.orm import Mapped, mapped_column
+from typing import TYPE_CHECKING
+
+from sqlalchemy import Integer, String
+from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, TimestampMixin, UUIDPrimaryKeyMixin
-from app.db.models.source import Source
+
+if TYPE_CHECKING:
+    from app.db.models.source import Source
 
 
 class SourceVersion(UUIDPrimaryKeyMixin, TimestampMixin, Base):
@@ -21,4 +26,4 @@ class SourceVersion(UUIDPrimaryKeyMixin, TimestampMixin, Base):
     change_description: Mapped[str | None] = mapped_column(String(200), nullable=True)
 
     # Relationship
-    source: Mapped["Source"] = relationship(back_populates="versions")
+    source: Mapped[Source] = relationship(back_populates="versions")

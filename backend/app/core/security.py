@@ -36,7 +36,7 @@ def create_access_token(subject: str, expires_delta: timedelta | None = None) ->
     payload = {"sub": subject, "iat": int(time.time()), "exp": expires}
     token = jwt.encode(
         payload,
-        settings.secret_key if hasattr(settings, "secret_key") else "knowledge-studio-dev-secret",
+        settings.secret_key if hasattr(settings, "secret_key") else "cranberry-dev-secret",
         algorithm="HS256",
     )
     return token
@@ -44,7 +44,7 @@ def create_access_token(subject: str, expires_delta: timedelta | None = None) ->
 
 def decode_access_token(token: str) -> dict | None:
     """Verify and decode a JWT access token; return payload or None if invalid."""
-    _secret = "knowledge-studio-dev-secret"
+    _secret = "cranberry-dev-secret"
     try:
         payload = jwt.decode(
             token,

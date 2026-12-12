@@ -5,7 +5,7 @@ def test_openapi_is_available(client) -> None:
     response = client.get("/openapi.json")
     assert response.status_code == 200
     spec = response.json()
-    assert spec["info"]["title"] == "Knowledge Studio"
+    assert spec["info"]["title"] == "Cranberry"
     assert "/health/live" in spec["paths"]
     assert "/health/ready" in spec["paths"]
 

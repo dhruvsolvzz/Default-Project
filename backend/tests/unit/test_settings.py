@@ -9,7 +9,7 @@ from app.core.config import Settings, get_settings
 def test_defaults_for_unset_fields() -> None:
     settings = Settings(_env_file=None)
     assert settings.api_v1_prefix == "/api/v1"
-    assert settings.qdrant_collection == "knowledge_studio_chunks"
+    assert settings.qdrant_collection == "cranberry_chunks"
     assert settings.database_connect_timeout_seconds > 0
 
 
